@@ -470,3 +470,62 @@ button {
     position: relative;
   }
 }
+
+/* SIDE DRAWER MENU */
+
+.drawer-overlay {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 999;
+}
+
+.side-drawer {
+  position: relative;
+  width: 70%;
+  max-width: 320px;
+  height: 100%;
+  background: #ffffff;
+  color: #222222;
+  animation: drawerSlideIn 0.25s ease-out;
+}
+
+.drawer-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 16px;
+  border: none;
+  background: transparent;
+  color: #222222;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.drawer-item span {
+  font-size: 30px;
+  color: #888888;
+}
+
+.drawer-version {
+  position: absolute;
+  bottom: 6px;
+  right: 10px;
+  font-size: 11px;
+  color: #777777;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    transform: translateX(-100%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
