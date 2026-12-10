@@ -1,0 +1,464 @@
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+:root {
+  font-family: Optima, "Segoe UI", Arial, sans-serif;
+  color: #ffffff;
+  background: #b8b8b8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #30377d;
+  color: #ffffff;
+}
+
+.top-bar {
+  position: relative;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid rgba(255,255,255,0.18);
+}
+
+.back-button {
+  position: absolute;
+  left: 24px;
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  padding: 8px;
+}
+
+.brand-logo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.brand-logo span {
+  font-size: 15px;
+  letter-spacing: 3px;
+  font-weight: 500;
+}
+
+
+/* =========================
+   NAVIGATION BAR
+========================= */
+
+.navigation-bar {
+  min-height: 58px;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.navigation-left {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.menu-button,
+.mobile-more {
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+}
+
+.navigation-title {
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.language-button {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 14px;
+}
+
+.mobile-more {
+  display: none;
+}
+
+.dropdown-menu {
+  position: absolute;
+  left: 15px;
+  top: 100%;
+  padding: 18px 24px;
+  background: #ffffff;
+  color: #30377d;
+  border-radius: 4px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+  font-size: 14px;
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+.main-content {
+  flex: 1;
+  padding: 12px 12px 70px;
+}
+
+.booking-section {
+  position: relative;
+  min-height: 680px;
+  border-radius: 4px;
+  overflow: hidden;
+
+  background-color: #070c24;
+
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(7,12,36,0.2),
+      rgba(7,12,36,0.75)
+    ),
+    radial-gradient(
+      ellipse at 50% 100%,
+      #263d70 0%,
+      #070c24 70%
+    );
+
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+
+  padding: 58px 24px 80px;
+}
+
+.booking-container {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+}
+
+
+/* =========================
+   BOOKING TITLE
+========================= */
+
+.booking-heading {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.booking-heading h1 {
+  margin: 0 0 8px;
+  font-size: 25px;
+  font-weight: 400;
+  letter-spacing: 4px;
+}
+
+.booking-heading h2 {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 3px;
+}
+
+.demo-label {
+  display: inline-block;
+  margin: 15px 0 0;
+  padding: 6px 12px;
+  border: 1px solid rgba(255,255,255,0.5);
+  border-radius: 3px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+
+/* =========================
+   BOOKING FORM
+========================= */
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.booking-input {
+  width: 100%;
+  height: 62px;
+  padding: 0 18px;
+
+  background: rgba(0,0,0,0.12);
+  color: #ffffff;
+
+  border: 1px solid rgba(255,255,255,0.85);
+  border-radius: 4px;
+
+  font-size: 15px;
+  font-weight: 400;
+  outline: none;
+
+  transition:
+    border-color 0.2s ease,
+    background 0.2s ease;
+}
+
+.booking-input::placeholder {
+  color: rgba(255,255,255,0.9);
+  opacity: 1;
+}
+
+.booking-input:focus {
+  border-color: #ffffff;
+  background: rgba(255,255,255,0.08);
+  box-shadow: 0 0 0 2px rgba(255,255,255,0.12);
+}
+
+.booking-description {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.7;
+  font-weight: 400;
+  color: rgba(255,255,255,0.95);
+}
+
+
+/* =========================
+   SEARCH BUTTON
+========================= */
+
+.search-button {
+  width: 290px;
+  max-width: 100%;
+  min-height: 48px;
+  margin: 4px auto 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  background: #b32e2b;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 28px;
+
+  font-size: 15px;
+  font-weight: 400;
+
+  transition: background 0.2s ease;
+}
+
+.search-button:hover {
+  background: #982522;
+}
+
+.search-button:active {
+  transform: scale(0.98);
+}
+
+.booking-message {
+  padding: 15px;
+  border: 1px solid rgba(255,255,255,0.4);
+  border-radius: 4px;
+  background: rgba(255,255,255,0.1);
+  font-size: 14px;
+  line-height: 1.6;
+  text-align: center;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  min-height: 48px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+
+  background: #30377d;
+  color: #ffffff;
+
+  z-index: 100;
+}
+
+.footer button {
+  padding: 10px 4px;
+  background: transparent;
+  color: #ffffff;
+  border: none;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.footer button:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================
+   MOBILE RESPONSIVE
+========================= */
+
+@media (max-width: 600px) {
+
+  .top-bar {
+    height: 65px;
+  }
+
+  .back-button {
+    left: 10px;
+  }
+
+  .brand-logo svg {
+    width: 29px;
+    height: 29px;
+  }
+
+  .brand-logo span {
+    font-size: 12px;
+    letter-spacing: 2px;
+  }
+
+  .navigation-bar {
+    min-height: 54px;
+    padding: 0 15px;
+  }
+
+  .navigation-left {
+    gap: 15px;
+  }
+
+  .navigation-title {
+    font-size: 18px;
+  }
+
+  .language-button {
+    display: none;
+  }
+
+  .mobile-more {
+    display: flex;
+  }
+
+  .main-content {
+    padding: 6px 6px 65px;
+  }
+
+  .booking-section {
+    min-height: 620px;
+    padding: 36px 24px 60px;
+    border-radius: 3px;
+  }
+
+  .booking-container {
+    max-width: 340px;
+  }
+
+  .booking-heading {
+    margin-bottom: 28px;
+  }
+
+  .booking-heading h1 {
+    font-size: 21px;
+    letter-spacing: 3px;
+  }
+
+  .booking-heading h2 {
+    font-size: 14px;
+    letter-spacing: 2px;
+  }
+
+  .demo-label {
+    font-size: 10px;
+  }
+
+  .booking-form {
+    gap: 20px;
+  }
+
+  .booking-input {
+    height: 56px;
+    padding: 0 14px;
+    font-size: 16px;
+  }
+
+  .booking-description {
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .search-button {
+    width: 100%;
+    min-height: 46px;
+    font-size: 14px;
+  }
+
+  .footer {
+    min-height: 44px;
+    gap: 25px;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+
+  .footer button {
+    font-size: 12px;
+  }
+}
