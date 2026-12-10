@@ -48,17 +48,22 @@ export default function App() {
             <ArrowLeft size={24} />
           </button>
 
-          <div className="brand-logo">
+          <a
+  className="brand-logo"
+  href="https://stardreamcruises.com/en-my"
+  style={{ textDecoration: "none" }}
+>
   <img
     src="/logo.png"
     alt="Ocean Voyage"
     style={{
       width: "150px",
       maxHeight: "42px",
-      objectFit: "contain"
+      objectFit: "contain",
+      cursor: "pointer"
     }}
   />
-</div>
+</a>
         </div>
 
         <div className="navigation-bar">
@@ -176,22 +181,20 @@ export default function App() {
 
       <footer className="footer">
         <button
-          onClick={() =>
-            setMessage("Demo support is not connected.")
-          }
-        >
-          Contact Us
-        </button>
+  onClick={() =>
+    window.location.href = "https://stardreamcruises.com/en-my/contact-us"
+  }
+>
+  Contact Us
+</button>
 
-        <button
-          onClick={() =>
-            setMessage(
-              "This demo does not transmit or store your form details."
-            )
-          }
-        >
-          Privacy Policy
-        </button>
+<button
+  onClick={() =>
+    window.location.href = "https://stardreamcruises.com/en-my/privacy-policy"
+  }
+>
+  Privacy Policy
+</button>
       </footer>
 
     </div>
