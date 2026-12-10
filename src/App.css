@@ -394,8 +394,8 @@ button {
   }
 
   .main-content {
-    padding: 6px 6px 65px;
-  }
+  padding: 0;
+}
 
   .booking-section {
   min-height: 480px;
