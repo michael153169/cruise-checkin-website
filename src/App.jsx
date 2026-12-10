@@ -98,10 +98,25 @@ export default function App() {
         </div>
 
         {menuOpen && (
-          <div className="dropdown-menu">
-            Independent check-in demonstration
-          </div>
-        )}
+  <div
+    className="drawer-overlay"
+    onClick={() => setMenuOpen(false)}
+  >
+    <aside className="side-drawer">
+      <button
+        className="drawer-item"
+        onClick={() => setMenuOpen(false)}
+      >
+        <span>⌕</span>
+        Find Reservation
+      </button>
+
+      <div className="drawer-version">
+        Ocean Voyage Demo
+      </div>
+    </aside>
+  </div>
+)}
 
       </header>
 
