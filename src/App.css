@@ -436,9 +436,12 @@ button {
   }
 
   .booking-description {
-    font-size: 14px;
-    line-height: 1.6;
-  }
+  font-size: 14px;
+  line-height: 1.4;
+  font-weight: 400;
+  margin-top: 10px;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+}
 
   .search-button {
     width: 100%;
