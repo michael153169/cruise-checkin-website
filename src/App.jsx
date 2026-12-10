@@ -102,7 +102,7 @@ export default function App() {
             <div className="booking-heading">
               <h1>OCEAN VOYAGE</h1>
               <h2>WEB CHECK-IN</h2>
-              <p className="demo-label">
+              
                 
               </p>
             </div>
