@@ -437,10 +437,13 @@ button {
 
   .booking-description {
   font-size: 14px;
-  line-height: 1.4;
+  line-height: 1.5;
   font-weight: 400;
   margin-top: 10px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  color: #ffffff;
+  background: rgba(7, 12, 36, 0.65);
+  padding: 10px;
+  border-radius: 4px;
 }
 
   .search-button {
