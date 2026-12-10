@@ -195,16 +195,16 @@ button {
 
 .booking-heading h1 {
   margin: 0 0 8px;
-  font-size: 25px;
+  font-size: 22px;
   font-weight: 400;
-  letter-spacing: 4px;
+  letter-spacing: 0.5px;
 }
 
 .booking-heading h2 {
   margin: 0;
-  font-size: 17px;
+  font-size: 15px;
   font-weight: 400;
-  letter-spacing: 3px;
+  letter-spacing: 0.5px;
 }
 
 .demo-label {
