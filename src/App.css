@@ -401,6 +401,8 @@ button {
   min-height: 480px;
   padding: 30px 24px 36px;
   border-radius: 3px;
+  background-size: auto 90%;
+  background-position: center;
 }
 
   .booking-container {
@@ -441,9 +443,9 @@ button {
   font-weight: 400;
   margin-top: 10px;
   color: #ffffff;
-  background: rgba(7, 12, 36, 0.65);
-  padding: 10px;
-  border-radius: 4px;
+  background: transparent;
+  padding: 0;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
 }
 
   .search-button {
