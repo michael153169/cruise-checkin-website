@@ -49,9 +49,16 @@ export default function App() {
           </button>
 
           <div className="brand-logo">
-            <Ship size={38} />
-            <span>OCEAN VOYAGE</span>
-          </div>
+  <img
+    src="/logo.png"
+    alt="Ocean Voyage"
+    style={{
+      width: "150px",
+      maxHeight: "42px",
+      objectFit: "contain"
+    }}
+  />
+</div>
         </div>
 
         <div className="navigation-bar">
