@@ -100,12 +100,9 @@ export default function App() {
           <div className="booking-container">
 
             <div className="booking-heading">
-              <h1>OCEAN VOYAGE</h1>
-              <h2>WEB CHECK-IN</h2>
-              
-                
-              </p>
-            </div>
+  <h1>OCEAN VOYAGE</h1>
+  <h2>DEMO WEB CHECK-IN</h2>
+</div>
 
             <form
               className="booking-form"
