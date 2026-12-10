@@ -273,9 +273,9 @@ button {
 ========================= */
 
 .search-button {
-  width: 290px;
+  width: 360px;
   max-width: 100%;
-  min-height: 48px;
+  min-height: 42px;
   margin: 4px auto 0;
 
   display: flex;
