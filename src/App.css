@@ -355,8 +355,8 @@ button {
 @media (max-width: 600px) {
 
   .top-bar {
-    height: 65px;
-  }
+  height: 52px;
+}
 
   .back-button {
     left: 10px;
@@ -398,14 +398,14 @@ button {
   }
 
   .booking-section {
-    min-height: 620px;
-    padding: 36px 24px 60px;
-    border-radius: 3px;
-  }
+  min-height: 480px;
+  padding: 30px 24px 36px;
+  border-radius: 3px;
+}
 
   .booking-container {
-    max-width: 340px;
-  }
+  max-width: 280px;
+}
 
   .booking-heading {
     margin-bottom: 28px;
