@@ -140,7 +140,7 @@ setShowModal(true);
               <input
                 type="text"
                 className="booking-input"
-                placeholder="Demo Res#"
+                placeholder="Res#"
                 aria-label="Demo reservation number"
                 value={reservation}
                 onChange={(e) =>
@@ -153,7 +153,7 @@ setShowModal(true);
               <input
                 type="text"
                 className="booking-input"
-                placeholder="Sample Last Name"
+                placeholder="Last Name"
                 aria-label="Sample last name"
                 value={lastName}
                 onChange={(e) =>
@@ -164,10 +164,7 @@ setShowModal(true);
               />
 
               <p className="booking-description">
-                Find your sample reservation using
-                Reservation ID DEMO001 and Last Name TEST
-                to try the check-in demonstration.
-                Do not enter real passenger information.
+                Find your Reservation by using Reservation ID and Last Name as in your Cruise Ticket and Find your Booking to proceed Check-In
               </p>
 
               <button
