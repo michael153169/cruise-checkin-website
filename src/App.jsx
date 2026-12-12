@@ -113,7 +113,7 @@ setShowModal(true);
       </button>
 
       <div className="drawer-version">
-        Ocean Voyage Demo
+        1.5.2+8
       </div>
     </aside>
   </div>
@@ -128,8 +128,8 @@ setShowModal(true);
           <div className="booking-container">
 
             <div className="booking-heading">
-  <h1>OCEAN VOYAGE</h1>
-  <h2>DEMO WEB CHECK-IN</h2>
+  <h1>STARDREAM CRUISES</h1>
+  <h2>WEB CHECK-IN</h2>
 </div>
 
             <form
