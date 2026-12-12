@@ -14,7 +14,7 @@ export default function App() {
   const [lastName, setLastName] = useState("");
   const [message, setMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
-
+  const [showModal, setShowModal] = useState(false);
   function handleSearch(e) {
     e.preventDefault();
 
@@ -24,7 +24,8 @@ export default function App() {
     ) {
       setMessage("Sample reservation found successfully.");
     } else {
-      setMessage("Please use DEMO001 and TEST to try this demo.");
+      setMessage("");
+setShowModal(true);
     }
   }
 
@@ -211,7 +212,43 @@ export default function App() {
   Privacy Policy
 </button>
       </footer>
+{showModal && (
+  <div className="reservation-modal-overlay"
+    onClick={() => setShowModal(false)}
+  >
+    <div className="reservation-modal"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Demo reservation information"
+      onClick={(e) => e.stopPropagation()}
+    >
+      <div className="reservation-modal-header">
+        <h2>Reservation Info</h2>
 
+        <button
+          className="reservation-modal-x"
+          aria-label="Close"
+          onClick={() => setShowModal(false)}
+        >
+          ×
+        </button>
+      </div>
+
+      <div className="reservation-modal-body">
+        No demo reservation found.
+      </div>
+
+      <div className="reservation-modal-footer">
+        <button
+          className="reservation-modal-close"
+          onClick={() => setShowModal(false)}
+        >
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 }
