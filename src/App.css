@@ -529,3 +529,88 @@ button {
     transform: translateX(0);
   }
 }
+
+/* DEMO RESERVATION MODAL */
+
+.reservation-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.reservation-modal {
+  width: 85%;
+  max-width: 900px;
+  background: #ffffff;
+  color: #222222;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.reservation-modal-header {
+  position: relative;
+  padding: 24px;
+  text-align: center;
+}
+
+.reservation-modal-header h2 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+}
+
+.reservation-modal-x {
+  position: absolute;
+  right: 16px;
+  top: 16px;
+  background: transparent;
+  border: none;
+  color: #222222;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.reservation-modal-body {
+  min-height: 140px;
+  padding: 24px;
+  text-align: center;
+  font-size: 16px;
+}
+
+.reservation-modal-footer {
+  border-top: 1px solid #eeeeee;
+  padding: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+.reservation-modal-close {
+  background: #ffffff;
+  color: #30377d;
+  border: 1px solid #30377d;
+  border-radius: 30px;
+  padding: 10px 26px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+@media (max-width: 600px) {
+  .reservation-modal {
+    width: 100%;
+  }
+
+  .reservation-modal-header h2 {
+    font-size: 20px;
+  }
+
+  .reservation-modal-body {
+    min-height: 120px;
+    font-size: 15px;
+  }
+}
