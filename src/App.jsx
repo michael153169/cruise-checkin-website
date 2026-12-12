@@ -235,7 +235,7 @@ setShowModal(true);
       </div>
 
       <div className="reservation-modal-body">
-        No demo reservation found.
+        No reservation found.
       </div>
 
       <div className="reservation-modal-footer">
