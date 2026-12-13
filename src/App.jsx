@@ -279,9 +279,7 @@ export default function App() {
                   This is not a real cruise check-in service.
                 </p>
 
-                <p style={{ color: "#ffffff" }}>
-                  Test reservation: DEMO001 / TEST
-                </p>
+                
 
                 <button
                   type="submit"
