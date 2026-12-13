@@ -116,7 +116,7 @@ export default function App() {
 
   const panelStyle = {
     background: "#ffffff",
-    color: "#17324d",
+    color: "#ffffff",
     padding: "24px",
     borderRadius: "12px",
     width: "100%",
@@ -149,7 +149,7 @@ export default function App() {
               display: "flex",
               alignItems: "center",
               gap: "8px",
-              color: "#17324d",
+              color: "#ffffff",
               fontSize: "16px",
               fontWeight: "700",
               letterSpacing: "1px",
@@ -230,12 +230,12 @@ export default function App() {
           <div className="booking-container">
             <div
               className="booking-heading"
-              style={{ color: "#17324d" }}
+              style={{ color: "#ffffff" }}
             >
-              <h1 style={{ color: "#17324d" }}>
+              <h1 style={{ color: "#ffffff" }}>
                 OCEAN VOYAGE
               </h1>
-              <h2 style={{ color: "#17324d" }}>
+              <h2 style={{ color: "#ffffff" }}>
                 DEMO WEB CHECK-IN
               </h2>
             </div>
@@ -275,14 +275,14 @@ export default function App() {
 
                 <p
                   className="booking-description"
-                  style={{ color: "#17324d" }}
+                  style={{ color: "#ffffff" }}
                 >
                   Independent demonstration only.
                   Use fictional reservation details.
                   This is not a real cruise check-in service.
                 </p>
 
-                <p style={{ color: "#17324d" }}>
+                <p style={{ color: "#ffffff" }}>
                   Test reservation: DEMO001 / TEST
                 </p>
 
