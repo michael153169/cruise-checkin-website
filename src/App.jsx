@@ -223,10 +223,7 @@ export default function App() {
         className="main-content"
         style={{ background: "#edf3f8" }}
       >
-        <section
-          className="booking-section"
-          style={{ backgroundImage: "none" }}
-        >
+        <section className="booking-section">
           <div className="booking-container">
             <div
               className="booking-heading"
