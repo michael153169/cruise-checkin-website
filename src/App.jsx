@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   ArrowLeft,
   Menu,
@@ -23,6 +22,21 @@ export default function App() {
   const [booking, setBooking] = useState(null);
   const [guestIndex, setGuestIndex] = useState(0);
   const [checkedIn, setCheckedIn] = useState(false);
+
+  useEffect(() => {
+    if (window.location.pathname === "/reservation-details") {
+      window.history.replaceState(null, "", "/");
+    }
+    const onBack = () => {
+      window.history.replaceState(null, "", "/");
+      setBooking(null);
+      setCheckedIn(false);
+      setGuestIndex(0);
+      setMenuOpen(false);
+    };
+    window.addEventListener("popstate", onBack);
+    return () => window.removeEventListener("popstate", onBack);
+  }, []);
 
   const guests = booking?.guests || [];
   const guest = guests[guestIndex];
@@ -77,6 +91,8 @@ export default function App() {
           guest_number: index + 1,
         })),
       });
+      window.history.pushState(null, "", "/reservation-details");
+      window.scrollTo(0, 0);
 
     } catch (error) {
       setMessage("Connection failed. Please try again.");
@@ -87,6 +103,10 @@ export default function App() {
   }
 
   function resetForm() {
+    if (window.location.pathname !== "/") {
+      window.history.replaceState(null, "", "/");
+    }
+    window.scrollTo(0, 0);
     setReservation("");
     setLastName("");
     setMessage("");
@@ -116,7 +136,7 @@ export default function App() {
 
   const panelStyle = {
     background: "#ffffff",
-    color: "#ffffff",
+    color: "#17324d",
     padding: "24px",
     borderRadius: "12px",
     width: "100%",
@@ -219,11 +239,19 @@ export default function App() {
         )}
       </header>
 
+      <style>{`
+        .ov-detail-page { background: #f4f7fb; flex: 1; padding: 32px 16px; box-sizing: border-box; }
+        .ov-detail-panel { max-width: 960px; margin: 0 auto; text-align: left; }
+        .ov-detail-panel h2, .ov-detail-panel small, .ov-detail-panel strong { color: #17324d !important; }
+        .ov-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+        @media (max-width: 600px) { .ov-detail-grid { grid-template-columns: 1fr; } .ov-detail-page { padding: 16px 10px; } }
+      `}</style>
+      {!booking ? (
       <main
         className="main-content"
         style={{ background: "#edf3f8" }}
       >
-        <section className="booking-section">
+        <section className="booking-section" style={{ backgroundImage: "linear-gradient(160deg, #101b38, #263d65)" }}>
           <div className="booking-container">
             <div
               className="booking-heading"
@@ -237,7 +265,6 @@ export default function App() {
               </h2>
             </div>
 
-            {!booking ? (
               <form
                 className="booking-form"
                 onSubmit={handleSearch}
@@ -294,8 +321,12 @@ export default function App() {
                   </span>
                 </button>
               </form>
-            ) : (
-              <div style={panelStyle}>
+          </div>
+        </section>
+      </main>
+      ) : (
+        <main className="ov-detail-page">
+              <div className="ov-detail-panel" style={panelStyle}>
                 <div
                   style={{
                     display: "flex",
@@ -310,6 +341,7 @@ export default function App() {
                   </h2>
                 </div>
 
+                <div className="ov-detail-grid">
                 <div style={fieldStyle}>
                   <small>Reservation Number</small>
                   <div>
@@ -340,6 +372,7 @@ export default function App() {
                   </div>
                 </div>
 
+                </div>
                 {guest && (
                   <>
                     <div
@@ -380,6 +413,7 @@ export default function App() {
                       </button>
                     </div>
 
+                    <div className="ov-detail-grid">
                     <div style={fieldStyle}>
                       <small>Full Name</small>
                       <div>
@@ -400,6 +434,7 @@ export default function App() {
                     <div style={fieldStyle}>
                       <small>Phone Number</small>
                       <div>N/A — Demo</div>
+                    </div>
                     </div>
                   </>
                 )}
@@ -449,10 +484,8 @@ export default function App() {
                   Back to Search
                 </button>
               </div>
-            )}
-          </div>
-        </section>
-      </main>
+        </main>
+      )}
 
       <footer className="footer">
         <span>Ocean Voyage · Independent Demo</span>
