@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import {
   ArrowLeft,
@@ -7,6 +8,9 @@ import {
   Search,
   MoreHorizontal,
   Ship,
+  ChevronLeft,
+  ChevronRight,
+  CheckCircle,
 } from "lucide-react";
 
 export default function App() {
@@ -15,17 +19,70 @@ export default function App() {
   const [message, setMessage] = useState("");
   const [menuOpen, setMenuOpen] = useState(false);
   const [showModal, setShowModal] = useState(false);
-  function handleSearch(e) {
+  const [loading, setLoading] = useState(false);
+  const [booking, setBooking] = useState(null);
+  const [guestIndex, setGuestIndex] = useState(0);
+  const [checkedIn, setCheckedIn] = useState(false);
+
+  const guests = booking?.guests || [];
+  const guest = guests[guestIndex];
+
+  async function handleSearch(e) {
     e.preventDefault();
 
-    if (
-      reservation.trim().toUpperCase() === "DEMO001" &&
-      lastName.trim().toUpperCase() === "TEST"
-    ) {
-      setMessage("Sample reservation found successfully.");
-    } else {
-      setMessage("");
-setShowModal(true);
+    setLoading(true);
+    setMessage("");
+    setBooking(null);
+    setGuestIndex(0);
+    setCheckedIn(false);
+
+    try {
+      const response = await fetch(
+        "/.netlify/functions/lookup-reservation",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            reservation_no: reservation.trim().toUpperCase(),
+            last_name: lastName.trim().toUpperCase(),
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (
+        !response.ok ||
+        !data.success ||
+        !data.demo ||
+        !data.reservation
+      ) {
+        setMessage("No demo reservation found.");
+        setShowModal(true);
+        return;
+      }
+
+      setBooking({
+        reservation_no: data.reservation.reservation_no,
+        last_name: data.reservation.last_name,
+        status: data.reservation.status,
+        guests: (
+          data.reservation.guests ||
+          data.guests ||
+          []
+        ).map((item, index) => ({
+          full_name: `Sample Guest ${index + 1}`,
+          guest_number: index + 1,
+        })),
+      });
+
+    } catch (error) {
+      setMessage("Connection failed. Please try again.");
+      setShowModal(true);
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -33,38 +90,74 @@ setShowModal(true);
     setReservation("");
     setLastName("");
     setMessage("");
+    setBooking(null);
+    setGuestIndex(0);
+    setCheckedIn(false);
+    setMenuOpen(false);
+    setShowModal(false);
   }
+
+  function handleCheckIn() {
+    setCheckedIn(true);
+  }
+
+  function getStatus() {
+    if (checkedIn) return "Demo Checked In";
+
+    switch (booking?.status) {
+      case "confirmed":
+        return "Booking Confirmed";
+      case "checked_in":
+        return "Checked In";
+      default:
+        return "Pending";
+    }
+  }
+
+  const panelStyle = {
+    background: "#ffffff",
+    color: "#17324d",
+    padding: "24px",
+    borderRadius: "12px",
+    width: "100%",
+    boxSizing: "border-box",
+    boxShadow: "0 4px 20px rgba(0,0,0,0.12)",
+  };
+
+  const fieldStyle = {
+    padding: "12px 0",
+    borderBottom: "1px solid #e5e7eb",
+    overflowWrap: "anywhere",
+  };
 
   return (
     <div className="app">
-
       <header className="header">
-
         <div className="top-bar">
           <button
             className="back-button"
             aria-label="Reset form"
             onClick={resetForm}
+            disabled={loading}
           >
             <ArrowLeft size={24} />
           </button>
 
-          <a
-  className="brand-logo"
-  href="https://stardreamcruises.com/en-my"
-  style={{ textDecoration: "none" }}
->
-  <img
-    src="/logo.png"
-    alt="Ocean Voyage"
-    style={{
-      width: "150px",
-      maxHeight: "42px",
-      objectFit: "contain",
-      cursor: "pointer"
-    }}
-  />
-</a>
+          <div
+            className="brand-logo"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "8px",
+              color: "#17324d",
+              fontSize: "16px",
+              fontWeight: "700",
+              letterSpacing: "1px",
+            }}
+          >
+            <Ship size={25} />
+            OCEAN VOYAGE DEMO
+          </div>
         </div>
 
         <div className="navigation-bar">
@@ -79,13 +172,15 @@ setShowModal(true);
             </button>
 
             <span className="navigation-title">
-              Search Booking
+              {booking
+                ? "Reservation Details"
+                : "Search Booking"}
             </span>
           </div>
 
           <div className="language-button">
             <Globe size={16} />
-            <span>English EU</span>
+            <span>English</span>
             <ChevronDown size={14} />
           </div>
 
@@ -99,153 +194,314 @@ setShowModal(true);
         </div>
 
         {menuOpen && (
-  <div
-    className="drawer-overlay"
-    onClick={() => setMenuOpen(false)}
-  >
-    <aside className="side-drawer">
-      <button
-        className="drawer-item"
-        onClick={() => setMenuOpen(false)}
-      >
-        <span>⌕</span>
-        Find Reservation
-      </button>
-
-      <div className="drawer-version">
-        1.5.2+8
-      </div>
-    </aside>
-  </div>
-)}
-
-      </header>
-
-      <main className="main-content">
-
-        <section className="booking-section">
-
-          <div className="booking-container">
-
-            <div className="booking-heading">
-  <h1>STARDREAM CRUISES</h1>
-  <h2>WEB CHECK-IN</h2>
-</div>
-
-            <form
-              className="booking-form"
-              onSubmit={handleSearch}
+          <div
+            className="drawer-overlay"
+            onClick={() => setMenuOpen(false)}
+          >
+            <aside
+              className="side-drawer"
+              onClick={(e) => e.stopPropagation()}
             >
-
-              <input
-                type="text"
-                className="booking-input"
-                placeholder="Res#"
-                aria-label="Demo reservation number"
-                value={reservation}
-                onChange={(e) =>
-                  setReservation(e.target.value)
-                }
-                autoComplete="off"
-                required
-              />
-
-              <input
-                type="text"
-                className="booking-input"
-                placeholder="Last Name"
-                aria-label="Sample last name"
-                value={lastName}
-                onChange={(e) =>
-                  setLastName(e.target.value)
-                }
-                autoComplete="off"
-                required
-              />
-
-              <p className="booking-description">
-                Find your Reservation by using Reservation ID and Last Name as in your Cruise Ticket and Find your Booking to proceed Check-In
-              </p>
-
               <button
-                type="submit"
-                className="search-button"
+                className="drawer-item"
+                onClick={resetForm}
+                disabled={loading}
               >
-                <Search size={22} />
-                <span>Find Reservation</span>
+                <Search size={18} />
+                Find Reservation
               </button>
 
-              {message && (
-                <div
-                  className="booking-message"
-                  role="status"
-                >
-                  {message}
-                </div>
-              )}
-
-            </form>
-
+              <div className="drawer-version">
+                Ocean Voyage Demo · V1.0.0
+              </div>
+            </aside>
           </div>
+        )}
+      </header>
 
+      <main
+        className="main-content"
+        style={{ background: "#edf3f8" }}
+      >
+        <section
+          className="booking-section"
+          style={{ backgroundImage: "none" }}
+        >
+          <div className="booking-container">
+            <div
+              className="booking-heading"
+              style={{ color: "#17324d" }}
+            >
+              <h1 style={{ color: "#17324d" }}>
+                OCEAN VOYAGE
+              </h1>
+              <h2 style={{ color: "#17324d" }}>
+                DEMO WEB CHECK-IN
+              </h2>
+            </div>
+
+            {!booking ? (
+              <form
+                className="booking-form"
+                onSubmit={handleSearch}
+              >
+                <input
+                  type="text"
+                  className="booking-input"
+                  placeholder="Demo Reservation No."
+                  aria-label="Demo reservation number"
+                  value={reservation}
+                  onChange={(e) =>
+                    setReservation(e.target.value)
+                  }
+                  autoComplete="off"
+                  disabled={loading}
+                  required
+                />
+
+                <input
+                  type="text"
+                  className="booking-input"
+                  placeholder="Sample Last Name"
+                  aria-label="Sample last name"
+                  value={lastName}
+                  onChange={(e) =>
+                    setLastName(e.target.value)
+                  }
+                  autoComplete="off"
+                  disabled={loading}
+                  required
+                />
+
+                <p
+                  className="booking-description"
+                  style={{ color: "#17324d" }}
+                >
+                  Independent demonstration only.
+                  Use fictional reservation details.
+                  This is not a real cruise check-in service.
+                </p>
+
+                <p style={{ color: "#17324d" }}>
+                  Test reservation: DEMO001 / TEST
+                </p>
+
+                <button
+                  type="submit"
+                  className="search-button"
+                  disabled={loading}
+                >
+                  <Search size={22} />
+                  <span>
+                    {loading
+                      ? "Searching..."
+                      : "Find Reservation"}
+                  </span>
+                </button>
+              </form>
+            ) : (
+              <div style={panelStyle}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "8px",
+                    marginBottom: "20px",
+                  }}
+                >
+                  <CheckCircle size={24} color="#16a34a" />
+                  <h2 style={{ margin: 0 }}>
+                    Demo Reservation Found
+                  </h2>
+                </div>
+
+                <div style={fieldStyle}>
+                  <small>Reservation Number</small>
+                  <div>
+                    <strong>
+                      {booking.reservation_no}
+                    </strong>
+                  </div>
+                </div>
+
+                <div style={fieldStyle}>
+                  <small>Booking Status</small>
+                  <div
+                    style={{
+                      color: checkedIn
+                        ? "#16a34a"
+                        : "#17324d",
+                      fontWeight: "600",
+                    }}
+                  >
+                    {getStatus()}
+                  </div>
+                </div>
+
+                <div style={fieldStyle}>
+                  <small>Total Guests</small>
+                  <div>
+                    <strong>{guests.length}</strong>
+                  </div>
+                </div>
+
+                {guest && (
+                  <>
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        marginTop: "24px",
+                      }}
+                    >
+                      <button
+                        type="button"
+                        aria-label="Previous guest"
+                        disabled={guestIndex === 0}
+                        onClick={() =>
+                          setGuestIndex(guestIndex - 1)
+                        }
+                      >
+                        <ChevronLeft size={22} />
+                      </button>
+
+                      <strong>
+                        Guest {guestIndex + 1} of{" "}
+                        {guests.length}
+                      </strong>
+
+                      <button
+                        type="button"
+                        aria-label="Next guest"
+                        disabled={
+                          guestIndex >= guests.length - 1
+                        }
+                        onClick={() =>
+                          setGuestIndex(guestIndex + 1)
+                        }
+                      >
+                        <ChevronRight size={22} />
+                      </button>
+                    </div>
+
+                    <div style={fieldStyle}>
+                      <small>Full Name</small>
+                      <div>
+                        <strong>{guest.full_name}</strong>
+                      </div>
+                    </div>
+
+                    <div style={fieldStyle}>
+                      <small>IC Number</small>
+                      <div>N/A — Demo</div>
+                    </div>
+
+                    <div style={fieldStyle}>
+                      <small>Passport Number</small>
+                      <div>N/A — Demo</div>
+                    </div>
+
+                    <div style={fieldStyle}>
+                      <small>Phone Number</small>
+                      <div>N/A — Demo</div>
+                    </div>
+                  </>
+                )}
+
+                <button
+                  type="button"
+                  className="search-button"
+                  style={{ marginTop: "24px", width: "100%" }}
+                  onClick={handleCheckIn}
+                  disabled={
+                    checkedIn ||
+                    booking.status !== "confirmed" ||
+                    guests.length === 0
+                  }
+                >
+                  <CheckCircle size={20} />
+                  {checkedIn
+                    ? "Demo Check-in Completed"
+                    : "Demo Check-in Now"}
+                </button>
+
+                <p
+                  style={{
+                    fontSize: "12px",
+                    color: "#64748b",
+                    marginTop: "12px",
+                  }}
+                >
+                  Simulation only. No actual boarding
+                  authorization is issued.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={resetForm}
+                  style={{
+                    marginTop: "16px",
+                    width: "100%",
+                    padding: "12px",
+                    background: "#edf3f8",
+                    border: "none",
+                    borderRadius: "6px",
+                    color: "#17324d",
+                    cursor: "pointer",
+                  }}
+                >
+                  Back to Search
+                </button>
+              </div>
+            )}
+          </div>
         </section>
-
       </main>
 
       <footer className="footer">
-        <button
-  onClick={() =>
-    window.location.href = "https://stardreamcruises.com/en-my/contact-us"
-  }
->
-  Contact Us
-</button>
-
-<button
-  onClick={() =>
-    window.location.href = "https://stardreamcruises.com/en-my/privacy-policy"
-  }
->
-  Privacy Policy
-</button>
+        <span>Ocean Voyage · Independent Demo</span>
       </footer>
-{showModal && (
-  <div className="reservation-modal-overlay"
-    onClick={() => setShowModal(false)}
-  >
-    <div className="reservation-modal"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Demo reservation information"
-      onClick={(e) => e.stopPropagation()}
-    >
-      <div className="reservation-modal-header">
-        <h2>Reservation Info</h2>
 
-        <button
-          className="reservation-modal-x"
-          aria-label="Close"
+      {showModal && (
+        <div
+          className="reservation-modal-overlay"
           onClick={() => setShowModal(false)}
         >
-          ×
-        </button>
-      </div>
+          <div
+            className="reservation-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Demo reservation information"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="reservation-modal-header">
+              <h2>Reservation Info</h2>
 
-      <div className="reservation-modal-body">
-        No reservation found.
-      </div>
+              <button
+                className="reservation-modal-x"
+                aria-label="Close"
+                onClick={() => setShowModal(false)}
+              >
+                ×
+              </button>
+            </div>
 
-      <div className="reservation-modal-footer">
-        <button
-          className="reservation-modal-close"
-          onClick={() => setShowModal(false)}
-        >
-          Close
-        </button>
-      </div>
-    </div>
-  </div>
-)}
+            <div className="reservation-modal-body">
+              {message || "No demo reservation found."}
+            </div>
+
+            <div className="reservation-modal-footer">
+              <button
+                className="reservation-modal-close"
+                onClick={() => setShowModal(false)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
