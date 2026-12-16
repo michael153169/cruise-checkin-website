@@ -33,9 +33,8 @@ export const handler = async (event) => {
       });
     }
 
-    // Only allow the synthetic demo reservation.
     if (
-      reservationNo !== "DEMO001" ||
+      !/^DEMO[0-9]{1,12}$/.test(reservationNo) ||
       lastName !== "TEST"
     ) {
       return respond(404, {
@@ -78,7 +77,7 @@ export const handler = async (event) => {
 
     const data = await response.json();
 
-    if (!data) {
+    if (!data || data.is_demo !== true) {
       return respond(404, {
         success: false,
         message: "No reservation found."
@@ -89,18 +88,16 @@ export const handler = async (event) => {
       success: true,
       demo: true,
       reservation: {
-        reservation_no: "DEMO001",
+        reservation_no: data.reservation_no,
         last_name: "TEST",
-        status: "confirmed",
-        guests: [
-          {
-            guest_number: 1,
-            full_name: "Sample Guest",
-            ic_number: "N/A",
-            passport_number: "N/A",
-            phone_number: "N/A"
-          }
-        ]
+        status: data.status,
+        guests: (data.guests || []).map((guest) => ({
+          guest_number: guest.guest_number,
+          full_name: `DEMO GUEST ${guest.guest_number}`,
+          ic_number: "N/A",
+          passport_number: "N/A",
+          phone_number: "N/A"
+        }))
       }
     });
 
