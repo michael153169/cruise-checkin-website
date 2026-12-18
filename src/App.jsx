@@ -251,7 +251,7 @@ export default function App() {
         className="main-content"
         style={{ background: "#edf3f8" }}
       >
-        <section className="booking-section" style={{ backgroundImage: "linear-gradient(160deg, #101b38, #263d65)" }}>
+        <section className="booking-section">
           <div className="booking-container">
             <div
               className="booking-heading"
