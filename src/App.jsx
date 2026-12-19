@@ -488,8 +488,24 @@ export default function App() {
       )}
 
       <footer className="footer">
-        <span>Ocean Voyage · Independent Demo</span>
-      </footer>
+  <div style={{
+    display: "flex",
+    flexDirection: "column",
+    alignItems: "center",
+    gap: "6px"
+  }}>
+    <div style={{
+      display: "flex",
+      alignItems: "center",
+      gap: "16px"
+    }}>
+      <span>Contact Us</span>
+      <span>|</span>
+      <span>Privacy Policy</span>
+    </div>
+    <small>Ocean Voyage · Independent Demo</small>
+  </div>
+</footer>
 
       {showModal && (
         <div
