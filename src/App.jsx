@@ -186,10 +186,53 @@ export default function App() {
       let found = null;
 
       if (!privateMode) {
-        if (reference === PUBLIC_EXAMPLE.reservation_no && surname === PUBLIC_EXAMPLE.last_name) {
-          found = PUBLIC_EXAMPLE;
-        }
-      } else {
+  if (
+    reference === PUBLIC_EXAMPLE.reservation_no &&
+    surname === PUBLIC_EXAMPLE.last_name
+  ) {
+    found = PUBLIC_EXAMPLE;
+  } else {
+    const response = await fetch(
+      "/.netlify/functions/lookup-reservation",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          reservation_no: reference,
+          last_name: surname
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (
+      response.ok &&
+      data.success &&
+      data.demo &&
+      Number.isInteger(data.guest_count) &&
+      data.guest_count >= 1 &&
+      data.guest_count <= 20
+    ) {
+      found = {
+        reservation_no: reference,
+        last_name: "CLASSROOM SAMPLE",
+        status: "confirmed",
+        guests: Array.from(
+          { length: data.guest_count },
+          (_, index) => ({
+            full_name: `DEMO GUEST ${index + 1}`,
+            demo_ic_reference: "N/A",
+            demo_passport_reference: "N/A",
+            demo_phone_reference: "N/A"
+          })
+        )
+      };
+    }
+  }
+} else {
         if (!previewSession || Date.now() >= previewSession.expires) {
           setPreviewSession(null);
           throw new Error("Your classroom session expired. Please sign in again.");
