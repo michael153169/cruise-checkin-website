@@ -3,108 +3,64 @@ export const handler = async (event) => {
     statusCode,
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "no-store"
+      "Cache-Control": "no-store",
     },
-    body: JSON.stringify(data)
+    body: JSON.stringify(data),
   });
 
-  if (event.httpMethod !== "POST") {
+  if (event.httpMethod !== "GET") {
     return respond(405, {
       success: false,
-      message: "Method not allowed"
+      message: "Method not allowed."
     });
   }
 
   try {
-    const body = JSON.parse(event.body || "{}");
+    const url = new URL(process.env.SUPABASE_URL || "");
+    const key = String(
+      process.env.SUPABASE_PUBLISHABLE_KEY || ""
+    ).trim();
 
-    const reservationNo = String(
-      body.reservation_no || ""
-    ).trim().toUpperCase();
+    let isPublicKey = key.startsWith("sb_publishable_");
 
-    const lastName = String(
-      body.last_name || ""
-    ).trim().toUpperCase();
-
-    if (!reservationNo || !lastName) {
-      return respond(400, {
-        success: false,
-        message: "Please complete all fields."
-      });
+    if (!isPublicKey && key.split(".").length === 3) {
+      try {
+        const claims = JSON.parse(
+          Buffer.from(key.split(".")[1], "base64url").toString("utf8")
+        );
+        isPublicKey = claims.role === "anon";
+      } catch {
+        isPublicKey = false;
+      }
     }
 
     if (
-      !/^DEMO[0-9]{1,12}$/.test(reservationNo) ||
-      lastName !== "TEST"
+      url.protocol !== "https:" ||
+      !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) ||
+      url.username ||
+      url.password ||
+      url.port ||
+      url.pathname !== "/" ||
+      url.search ||
+      url.hash ||
+      !isPublicKey
     ) {
-      return respond(404, {
+      return respond(503, {
         success: false,
-        message: "No reservation found."
-      });
-    }
-
-    const url = process.env.SUPABASE_URL;
-    const key = process.env.SUPABASE_PUBLISHABLE_KEY;
-
-    if (!url || !key) {
-      return respond(500, {
-        success: false,
-        message: "Server configuration error."
-      });
-    }
-
-    const response = await fetch(
-      `${url.replace(/\/$/, "")}/rest/v1/rpc/lookup_demo_reservation`,
-      {
-        method: "POST",
-        headers: {
-          apikey: key,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          p_reservation_no: reservationNo,
-          p_last_name: lastName
-        })
-      }
-    );
-
-    if (!response.ok) {
-      return respond(502, {
-        success: false,
-        message: "Reservation lookup failed."
-      });
-    }
-
-    const data = await response.json();
-
-    if (!data || data.is_demo !== true) {
-      return respond(404, {
-        success: false,
-        message: "No reservation found."
+        message: "Classroom preview is not configured."
       });
     }
 
     return respond(200, {
       success: true,
-      demo: true,
-      reservation: {
-        reservation_no: data.reservation_no,
-        last_name: "TEST",
-        status: data.status,
-        guests: (data.guests || []).map((guest) => ({
-          guest_number: guest.guest_number,
-          full_name: `DEMO GUEST ${guest.guest_number}`,
-          ic_number: "N/A",
-          passport_number: "N/A",
-          phone_number: "N/A"
-        }))
-      }
+      url: url.origin,
+      key
     });
 
-  } catch (error) {
-    return respond(500, {
+  } catch {
+    return respond(503, {
       success: false,
-      message: "Internal server error."
+      message: "Classroom preview is not configured."
     });
   }
 };
