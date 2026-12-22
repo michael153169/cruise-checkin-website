@@ -224,9 +224,9 @@ export default function App() {
           { length: data.guest_count },
           (_, index) => ({
             full_name: `DEMO GUEST ${index + 1}`,
-            demo_ic_reference: "N/A",
-            demo_passport_reference: "N/A",
-            demo_phone_reference: "N/A"
+            demo_ic_reference: `SIM-IC-GUEST-${index + 1}`,
+demo_passport_reference: `SIM-PP-GUEST-${index + 1}`,
+demo_phone_reference: `SIM-TEL-GUEST-${index + 1}`
           })
         )
       };
