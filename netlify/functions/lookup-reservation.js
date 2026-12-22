@@ -39,7 +39,7 @@ export const handler = async (event) => {
     }
 
     const response = await fetch(
-      `${url.replace(/\/$/, "")}/rest/v1/rpc/lookup_public_classroom_sample`,
+      `${url.replace(/\/$/, "")}/rest/v1/rpc/lookup_public_classroom_details`,
       {
         method: "POST",
         headers: {
@@ -57,21 +57,22 @@ export const handler = async (event) => {
       return respond(502, { success: false });
     }
 
-    const count = await response.json();
+    const data = await response.json();
 
-    if (
-      !Number.isInteger(count) ||
-      count < 1 ||
-      count > 20
-    ) {
-      return respond(404, { success: false });
-    }
+if (
+  !data ||
+  !Array.isArray(data.guests) ||
+  data.guests.length < 1 ||
+  data.guests.length > 20
+) {
+  return respond(404, { success: false });
+}
 
-    return respond(200, {
-      success: true,
-      demo: true,
-      guest_count: count
-    });
+return respond(200, {
+  success: true,
+  demo: true,
+  reservation: data
+});
 
   } catch {
     return respond(500, { success: false });
