@@ -209,28 +209,14 @@ export default function App() {
     const data = await response.json();
 
     if (
-      response.ok &&
-      data.success &&
-      data.demo &&
-      Number.isInteger(data.guest_count) &&
-      data.guest_count >= 1 &&
-      data.guest_count <= 20
-    ) {
-      found = {
-        reservation_no: reference,
-        last_name: "CLASSROOM SAMPLE",
-        status: "confirmed",
-        guests: Array.from(
-          { length: data.guest_count },
-          (_, index) => ({
-            full_name: `DEMO GUEST ${index + 1}`,
-            demo_ic_reference: `SIM-IC-GUEST-${index + 1}`,
-demo_passport_reference: `SIM-PP-GUEST-${index + 1}`,
-demo_phone_reference: `SIM-TEL-GUEST-${index + 1}`
-          })
-        )
-      };
-    }
+  response.ok &&
+  data.success &&
+  data.demo &&
+  data.reservation &&
+  Array.isArray(data.reservation.guests)
+) {
+  found = data.reservation;
+}
   }
 } else {
         if (!previewSession || Date.now() >= previewSession.expires) {
