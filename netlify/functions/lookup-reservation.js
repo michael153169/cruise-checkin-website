@@ -3,64 +3,77 @@ export const handler = async (event) => {
     statusCode,
     headers: {
       "Content-Type": "application/json",
-      "Cache-Control": "no-store",
+      "Cache-Control": "no-store"
     },
-    body: JSON.stringify(data),
+    body: JSON.stringify(data)
   });
 
-  if (event.httpMethod !== "GET") {
-    return respond(405, {
-      success: false,
-      message: "Method not allowed."
-    });
+  if (event.httpMethod !== "POST") {
+    return respond(405, { success: false });
   }
 
   try {
-    const url = new URL(process.env.SUPABASE_URL || "");
-    const key = String(
-      process.env.SUPABASE_PUBLISHABLE_KEY || ""
-    ).trim();
+    const body = JSON.parse(event.body || "{}");
 
-    let isPublicKey = key.startsWith("sb_publishable_");
+    const number = String(
+      body.reservation_no || ""
+    ).trim().toUpperCase();
 
-    if (!isPublicKey && key.split(".").length === 3) {
-      try {
-        const claims = JSON.parse(
-          Buffer.from(key.split(".")[1], "base64url").toString("utf8")
-        );
-        isPublicKey = claims.role === "anon";
-      } catch {
-        isPublicKey = false;
-      }
-    }
+    const name = String(
+      body.last_name || ""
+    ).trim().toUpperCase();
 
     if (
-      url.protocol !== "https:" ||
-      !/^[a-z0-9-]+\.supabase\.co$/.test(url.hostname) ||
-      url.username ||
-      url.password ||
-      url.port ||
-      url.pathname !== "/" ||
-      url.search ||
-      url.hash ||
-      !isPublicKey
+      !/^DEMO-[A-Z0-9-]{1,24}$/.test(number) ||
+      !name ||
+      name.length > 30
     ) {
-      return respond(503, {
-        success: false,
-        message: "Classroom preview is not configured."
-      });
+      return respond(404, { success: false });
+    }
+
+    const url = process.env.SUPABASE_URL;
+    const key = process.env.SUPABASE_PUBLISHABLE_KEY;
+
+    if (!url || !key) {
+      return respond(500, { success: false });
+    }
+
+    const response = await fetch(
+      `${url.replace(/\/$/, "")}/rest/v1/rpc/lookup_public_classroom_sample`,
+      {
+        method: "POST",
+        headers: {
+          apikey: key,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          p_reservation_no: number,
+          p_last_name: name
+        })
+      }
+    );
+
+    if (!response.ok) {
+      return respond(502, { success: false });
+    }
+
+    const count = await response.json();
+
+    if (
+      !Number.isInteger(count) ||
+      count < 1 ||
+      count > 20
+    ) {
+      return respond(404, { success: false });
     }
 
     return respond(200, {
       success: true,
-      url: url.origin,
-      key
+      demo: true,
+      guest_count: count
     });
 
   } catch {
-    return respond(503, {
-      success: false,
-      message: "Classroom preview is not configured."
-    });
+    return respond(500, { success: false });
   }
 };
