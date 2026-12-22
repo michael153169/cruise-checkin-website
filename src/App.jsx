@@ -377,24 +377,7 @@ export default function App() {
         .ov-detail-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
         @media (max-width: 600px) { .ov-detail-grid { grid-template-columns: 1fr; } .ov-detail-page { padding: 16px 10px; } }
       `}</style>
-      <section style={{
-        background: "#12394a", color: "#ffffff", padding: "12px 16px",
-        display: "flex", flexWrap: "wrap", alignItems: "center",
-        justifyContent: "space-between", gap: "10px", borderBottom: "3px solid #4dd8d0",
-      }}>
-        <div>
-          <strong>EDUCATIONAL DEMO — NOT VALID FOR TRAVEL</strong>
-          <div style={{ fontSize: "12px", marginTop: "4px" }}>
-            {privateMode ? "Private classroom preview · fictional records only" : "Independent student website project · practice example only"}
-          </div>
-        </div>
-        <button type="button" disabled={loading || authBusy}
-          onClick={privateMode ? exitPreview : openPreview}
-          style={{ padding: "9px 14px", background: "#4dd8d0", color: "#102e3f",
-            border: "none", borderRadius: "7px", fontWeight: 600, cursor: "pointer" }}>
-          {privateMode ? "Exit Classroom Preview" : "Classroom Admin Preview"}
-        </button>
-      </section>
+      
       {!booking ? (
       <main
         className="main-content"
